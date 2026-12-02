@@ -1,0 +1,292 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "DevTrack API",
+    "description": "Postman collection for DevTrack — reporters and issues endpoints.\n\nBase URL: http://127.0.0.1:8000\n\nSuggested test order:\n1. Create Reporter\n2. Create Critical Issue (201)\n3. Create Issue — empty title (400)\n4. Get Issue by ID\n5. Get Issue — not found (404)\n6. Filter Issues by status\n7. List Reporters / Issues",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Reporters",
+      "item": [
+        {
+          "name": "Create Reporter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya@example.com\",\n  \"team\": \"backend\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reporters/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "Create a new reporter. Expect 201."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Reporter — invalid email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 2,\n  \"name\": \"Alex\",\n  \"email\": \"not-an-email\",\n  \"team\": \"frontend\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reporters/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "Validation failure — missing @ in email. Expect 400."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Reporters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reporters/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "List all reporters. Expect 200."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reporter by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reporters/?id=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reporters", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get a single reporter by ID. Expect 200."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reporter — not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reporters/?id=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reporters", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Reporter does not exist. Expect 404."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Create Critical Issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Creates a CriticalIssue. Expect 201 with urgent message."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Low Priority Issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 2,\n  \"title\": \"Update README typo\",\n  \"description\": \"Minor typo in the contributing section\",\n  \"status\": \"open\",\n  \"priority\": \"low\",\n  \"reporter_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Creates a LowPriorityIssue. Expect 201 with low-priority message."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Medium Issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 3,\n  \"title\": \"Slow dashboard load\",\n  \"description\": \"Dashboard takes 5s on first load\",\n  \"status\": \"in_progress\",\n  \"priority\": \"medium\",\n  \"reporter_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Uses base Issue class. Expect 201 with default describe() message."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Issue — empty title (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 99,\n  \"title\": \"\",\n  \"description\": \"Should fail validation\",\n  \"status\": \"open\",\n  \"priority\": \"high\",\n  \"reporter_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Validation failure. Expect 400: Title cannot be empty."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Issues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "List all issues. Expect 200."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Issue by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/?id=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get a single issue by ID. Expect 200."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Issue — not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/?id=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Issue does not exist. Expect 404."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Issues by status=open",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/issues/?status=open",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "open"
+                }
+              ]
+            },
+            "description": "Filter issues by status. Expect 200 with matching list."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
